@@ -16,10 +16,25 @@ opciones = {
 }
 
 def ver_menu():
-    menu = "\nAPP PARA FILTRAR LOGS\n\n"
-    for clave, valor in opciones.items():
-        menu += f">\t{clave} - {valor}\n"
-    print(menu)
-    opcion_elegida = int(input("Elige una opción: "))
+    while True:
+        menu = "\nAPP PARA FILTRAR LOGS\n\n"
+        for clave, valor in opciones.items():
+            menu += f">\t{clave} - {valor}\n"
+        print(menu)
+        opcion_elegida = int(input("Elige una opción: "))
+        match opcion_elegida:
+            case 1:
+                error = "ERROR"
+            case 2:
+                error = "DEBUG"
+            case 3:
+                error = "WARNING"
+            case 4:
+                break
+        for log in filtrar_logs("clase14\logs.txt",error):
+            print (log)
+
+                        
+
 
 ver_menu()
