@@ -1,0 +1,19 @@
+# Diseño de software
+
+# Una gran cohesión --> Cada código para un uso modular.
+
+# Un bajo acoplamiento --> Como de conectado está mi código entre sí.
+
+# Principios SOLID
+
+# Patrones de Diseño surgen de ppios SOLID
+
+# 1 "S" -> Single responsability (responsabilidad única)
+
+# 2 "O" -> Open/closed (abierto a extensiones y cerrado a modificaciones)
+
+# 3 "L" -> Single responsability (responsabilidad única)
+
+# 4 "I" -> Single responsability (responsabilidad única)
+
+# 5 "D" -> Single responsability (responsabilidad única)
