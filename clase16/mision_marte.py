@@ -29,7 +29,7 @@ class SensorOxigeno(SistemaMision):
 
     def verificar_alerta(self) -> str | None:
         if self.nivel_actual < self.umbral_peligro:
-            return f"🚨 ALERTA CRÍTICA [{self.nombre}]: Oxígeno bajo ({self.nivel_actual}%)."
+            return f"ALERTA CRÍTICA [{self.nombre}]: Oxígeno bajo ({self.nivel_actual}%)."
         return None
 
 
@@ -46,7 +46,7 @@ class GeneradorElectrico(SistemaMision):
 
     def verificar_alerta(self) -> str | None:
         if self.bateria < 5.0:
-            return f"🔋 ALERTA ENERGÍA [{self.nombre}]: Batería crítica al {self.bateria}%."
+            return f"ALERTA ENERGÍA [{self.nombre}]: Batería crítica al {self.bateria}%."
         return None
 
 
@@ -63,7 +63,7 @@ class SistemaComunicaciones(SistemaMision):
 
     def verificar_alerta(self) -> str | None:
         if not self.conectado:
-            return f"📡 ALERTA COMUNICACIONES [{self.nombre}]: Enlace con la Tierra perdido."
+            return f"ALERTA COMUNICACIONES [{self.nombre}]: Enlace con la Tierra perdido."
         return None
 
     def activar(self):
@@ -82,7 +82,7 @@ class EscudoRadiacionSolar(SistemaMision):
 
     def verificar_alerta(self) -> str | None:
         if self.radiacion_msv > 50.0:
-            return f"☢️ ALERTA RADIACIÓN [{self.nombre}]: Tormenta solar detectada ({self.radiacion_msv} mSv)."
+            return f"ALERTA RADIACIÓN [{self.nombre}]: Tormenta solar detectada ({self.radiacion_msv} mSv)."
         return None
 
 
@@ -95,7 +95,7 @@ class SensorOxigenoCuanticoV2(SistemaMision):
 
     def verificar_alerta(self) -> str | None:
         if self.presion_kpa < 18.0:
-            return f"🚨 ALERTA V2 [{self.nombre}]: Presión parcial de O2 insuficiente ({self.presion_kpa} kPa)."
+            return f"ALERTA V2 [{self.nombre}]: Presión parcial de O2 insuficiente ({self.presion_kpa} kPa)."
         return None
 
 
@@ -112,21 +112,21 @@ class CentroDeControl:
     def conectar_sistema(self, sistema: SistemaMision):
         if len(self._sistemas_conectados) >= self.MAX_SISTEMAS:
             raise RuntimeError(
-                f"❌ Error de capacidad: No se puede conectar '{sistema.nombre}'. "
+                f"Error de capacidad: No se puede conectar '{sistema.nombre}'. "
                 f"Máximo {self.MAX_SISTEMAS} sistemas activos."
             )
         sistema.activar()
         self._sistemas_conectados.append(sistema)
-        print(f"✅ Conectado: {sistema.nombre}")
+        print(f"Conectado: {sistema.nombre}")
 
     def desconectar_sistema(self, sistema: SistemaMision):
         if sistema in self._sistemas_conectados:
             sistema.desactivar()
             self._sistemas_conectados.remove(sistema)
-            print(f"🔌 Desconectado: {sistema.nombre}")
+            print(f"Desconectado: {sistema.nombre}")
 
     def monitorear_mision(self):
-        print("\n--- 🛰️ REPORTE DEL CENTRO DE CONTROL ---")
+        print("\n--- REPORTE DEL CENTRO DE CONTROL ---")
         if not self._sistemas_conectados:
             print("No hay sistemas conectados.")
             return
@@ -138,10 +138,10 @@ class CentroDeControl:
                 print(alerta)
                 alertas_activas = True
             else:
-                print(f"🟢 {sistema.nombre}: Operando normalmente.")
+                print(f"{sistema.nombre}: Operando normalmente.")
 
         if not alertas_activas:
-            print("✨ Todos los sistemas conectados están seguros.")
+            print("Todos los sistemas conectados están seguros.")
 
 
 # ==========================================
@@ -170,7 +170,7 @@ if __name__ == "__main__":
     houston.monitorear_mision()
 
     # Cambiamos de sistemas conectados (desconectamos generador, conectamos comunicaciones)
-    print("\n--- 🔄 RECONFIGURANDO HARDWARE ---")
+    print("\n--- RECONFIGURANDO HARDWARE ---")
     houston.desconectar_sistema(generador)
     houston.conectar_sistema(comunicaciones)
     houston.monitorear_mision()

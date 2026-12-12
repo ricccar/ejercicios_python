@@ -13,7 +13,7 @@ class Notificador(ABC):
 
 class NotificadorWhatsApp(Notificador):
     def enviar(self, destinatario: str, mensaje: str) -> None:
-        print(f[WhatsApp -> {destinatario}]: {mensaje}")
+        print(f"[WhatsApp -> {destinatario}]: {mensaje}")
 
 
 class NotificadorEmail(Notificador):
