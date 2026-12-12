@@ -13,33 +13,33 @@ class Notificador(ABC):
 
 class NotificadorWhatsApp(Notificador):
     def enviar(self, destinatario: str, mensaje: str) -> None:
-        print(f"🟢 [WhatsApp -> {destinatario}]: {mensaje}")
+        print(f[WhatsApp -> {destinatario}]: {mensaje}")
 
 
 class NotificadorEmail(Notificador):
     def enviar(self, destinatario: str, mensaje: str) -> None:
-        print(f"📧 [Email -> {destinatario}]: {mensaje}")
+        print(f"[Email -> {destinatario}]: {mensaje}")
 
 
 class NotificadorSMS(Notificador):
     def enviar(self, destinatario: str, mensaje: str) -> None:
-        print(f"💬 [SMS -> {destinatario}]: {mensaje}")
+        print(f"[SMS -> {destinatario}]: {mensaje}")
 
 
 # Todas reciben un float (importe) y devuelven un bool (éxito o fallo)
 
 def pagar_con_tarjeta(importe: float) -> bool:
-    print(f"💳 Procesando pago de {importe:.2f}€ con Tarjeta de Crédito...")
+    print(f"Procesando pago de {importe:.2f}€ con Tarjeta de Crédito...")
     return True
 
 
 def pagar_con_bizum(importe: float) -> bool:
-    print(f"📲 Enviando solicitud Bizum por {importe:.2f}€...")
+    print(f"Enviando solicitud Bizum por {importe:.2f}€...")
     return True
 
 
 def pagar_sin_saldo(importe: float) -> bool:
-    print(f"❌ Error: Saldo insuficiente para pagar {importe:.2f}€.")
+    print(f"Error: Saldo insuficiente para pagar {importe:.2f}€.")
     return False
 
 # App Comida
@@ -60,11 +60,11 @@ class AppComida:
         importe: float,
         metodo_pago: Callable[[float], bool]  # <-- Aquí entra el callback
     ) -> None:
-        print(f"\n🍔 Nuevo pedido de {cliente}: '{plato}' ({importe:.2f}€)")
+        print(f"\nNuevo pedido de {cliente}: '{plato}' ({importe:.2f}€)")
 
         # Paso 1: Ejecutar el callback de pago
         if not metodo_pago(importe):
-            mensaje = "🚫 Pedido cancelado: El pago no se pudo completar."
+            mensaje = "Pedido cancelado: El pago no se pudo completar."
             self._notificador.enviar(cliente, mensaje)
             return
 
