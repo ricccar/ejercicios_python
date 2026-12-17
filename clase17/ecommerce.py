@@ -46,7 +46,7 @@ class Ecommerce:
         print("\nVENTAS POR CATEGORÍA")
         pprint(dict(self.ventas))
 
-    def mostrar_categorias2(self):
+    def mostrar_ventas_categorias(self):
         print("\nVENTAS POR CATEGORÍA")
         for categoria, cantidad in self.categoria.items():
             print(f"categoria {categoria}: {cantidad} unidades")
@@ -93,7 +93,7 @@ for producto in productos:
     tienda.registrar_venta(producto)
 
 tienda.mostrar_categorias()
-tienda.mostrar_categorias2()
+tienda.mostrar_ventas_categorias()
 tienda.mostrar_unidades()
 tienda.mostrar_top5()
 tienda.mostrar_historial()
