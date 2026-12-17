@@ -1,0 +1,6 @@
+{
+  "Informaticos": ["Ricardo", "Carlos", "Lucía", "Javier"],
+  "Administrativos": ["Ana", "Pedro", "Marta"],
+  "Técnicos": ["Sergio", "Elena", "David"],
+  "Responsables": ["Laura", "Miguel"]
+}
