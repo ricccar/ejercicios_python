@@ -42,7 +42,7 @@ class Ecommerce:
         # Guardar en el historial
         self.historial.append(producto.copy())      # Vamos guardanado en la cola del historial las ventas
 
-    def mostrar_categorias(self):
+    def mostrar_registro_ventas_categorias(self):
         print("\nVENTAS POR CATEGORÍA")
         pprint(dict(self.ventas))
 
@@ -92,7 +92,7 @@ productos = [
 for producto in productos:
     tienda.registrar_venta(producto)
 
-tienda.mostrar_categorias()
+tienda.mostrar_registro_ventas_categorias()
 tienda.mostrar_ventas_categorias()
 tienda.mostrar_unidades()
 tienda.mostrar_top5()
